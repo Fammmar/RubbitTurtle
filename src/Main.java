@@ -8,7 +8,7 @@
   то создается соответствующая запись
  */
 
-import java.util.regex.*;
+import java.util.regex.*;//регулярки
 import java.util.ArrayList;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -39,8 +39,14 @@ public class Main {
                     ips=ips+", "+ip;
                 }
                 System.out.println(ips);
-                try(FileWriter file32= new FileWriter("ahmad32")){
+                try{
+                    FileWriter file32= new FileWriter("ahmad32");
                     file32.write(ips);
+                    try{
+                        file32.close();
+                    }catch (IOException e){
+                        System.out.println("ошибка");
+                    }
                 }catch (IOException ex){
                     System.out.println("ошибка");
                 }
